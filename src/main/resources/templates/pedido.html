@@ -46,20 +46,23 @@
                     <div class="choice-grid" id="modifier-list"></div>
                 </div>
 
-                <div class="option-group">
-                    <h3>Cantidad</h3>
-                    <div class="stepper">
-                        <button type="button" class="btn secondary" id="qty-minus" aria-label="Quitar uno">−</button>
-                        <output id="qty-value" aria-live="polite">1</output>
-                        <button type="button" class="btn secondary" id="qty-plus" aria-label="Agregar uno">+</button>
+                <!-- Barra de agregar: en escritorio queda pegada abajo para no tener que hacer scroll -->
+                <div class="add-bar">
+                    <div class="option-group">
+                        <h3>Cantidad</h3>
+                        <div class="stepper">
+                            <button type="button" class="btn secondary" id="qty-minus" aria-label="Quitar uno">−</button>
+                            <output id="qty-value" aria-live="polite">1</output>
+                            <button type="button" class="btn secondary" id="qty-plus" aria-label="Agregar uno">+</button>
+                        </div>
                     </div>
-                </div>
 
-                <div class="price-preview">
-                    <span id="unit-price">$0 c/u</span>
-                    <strong id="line-price">$0</strong>
+                    <div class="price-preview">
+                        <span id="unit-price">$0 c/u</span>
+                        <strong id="line-price">$0</strong>
+                    </div>
+                    <button type="button" class="btn primary big" id="add-to-order">Agregar al pedido</button>
                 </div>
-                <button type="button" class="btn primary big" id="add-to-order">Agregar al pedido</button>
             </div>
         </section>
 
