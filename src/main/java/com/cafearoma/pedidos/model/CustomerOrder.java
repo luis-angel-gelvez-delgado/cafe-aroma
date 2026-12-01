@@ -121,6 +121,14 @@ public class CustomerOrder {
         return status.canTransitionTo(OrderStatus.LISTO_PARA_RECOGER);
     }
 
+    /**
+     * Cocina deshace un "Listo" marcado por error: Listo para recoger → En preparación.
+     * Solo mientras caja no lo haya entregado. Es la única vuelta atrás del flujo.
+     */
+    public boolean canUndoReady() {
+        return status == OrderStatus.LISTO_PARA_RECOGER;
+    }
+
     /** Caja entrega: Listo para recoger → Entregado, siempre pagado. */
     public boolean canBeDelivered() {
         return status.canTransitionTo(OrderStatus.ENTREGADO) && isPaid();

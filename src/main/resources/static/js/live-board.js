@@ -155,6 +155,7 @@
             const data = await response.json().catch(() => ({}));
             if (response.ok) {
                 showMessage('Pedido ' + data.orderNumber + ': ' + data.statusLabel + ' · ' + data.paymentStatusLabel + '.', 'success');
+                if (endpoint === 'ready') showUndo(data);
             } else {
                 // Por ejemplo, otra persona ya cambió el pedido: el servidor responde 400/409 con el motivo.
                 showMessage(data.message || 'No se pudo completar la acción (error ' + response.status + ').', 'error');
@@ -165,6 +166,49 @@
             busy = false;
             refresh();
         }
+    }
+
+    // "Deshacer" después de marcar Listo: un aviso abajo durante unos segundos por si fue un toque accidental.
+    // El cambio ya quedó guardado; Deshacer llama a /undo-ready y el servidor valida que aún no se haya entregado.
+    const UNDO_MS = 8000;
+    let undoTimer = null;
+
+    function hideUndo() {
+        const toast = document.getElementById('undo-toast');
+        if (toast) toast.remove();
+        clearTimeout(undoTimer);
+    }
+
+    function showUndo(order) {
+        hideUndo();
+        const toast = el('div', 'undo-toast');
+        toast.id = 'undo-toast';
+        toast.setAttribute('role', 'status');
+        toast.append(el('span', null, 'Pedido ' + order.orderNumber + ' · ' + order.customerName + ' marcado listo'));
+        const button = el('button', 'btn undo-btn', 'Deshacer');
+        button.type = 'button';
+        button.addEventListener('click', async () => {
+            button.disabled = true;
+            busy = true;
+            try {
+                const response = await fetch('/api/orders/' + order.id + '/undo-ready', {
+                    method: 'PATCH',
+                    headers: Object.assign({ Accept: 'application/json' }, csrfHeaders())
+                });
+                const data = await response.json().catch(() => ({}));
+                if (response.ok) showMessage('Pedido ' + data.orderNumber + ' volvió a En preparación.', 'success');
+                else showMessage(data.message || 'No se pudo deshacer (error ' + response.status + ').', 'error');
+            } catch (e) {
+                showMessage('No hay conexión con el servidor.', 'error');
+            } finally {
+                busy = false;
+                hideUndo();
+                refresh();
+            }
+        });
+        toast.append(button);
+        document.body.append(toast);
+        undoTimer = setTimeout(hideUndo, UNDO_MS);
     }
 
     refresh();

@@ -93,4 +93,10 @@ public class OrderApiController {
     public OrderResponse ready(@PathVariable("id") Long id) {
         return orderService.markReady(id);
     }
+
+    /** PATCH /api/orders/{id}/undo-ready → deshace "Listo" (vuelve a En preparación) si no se ha entregado. */
+    @PatchMapping("/{id}/undo-ready")
+    public OrderResponse undoReady(@PathVariable("id") Long id) {
+        return orderService.undoReady(id);
+    }
 }

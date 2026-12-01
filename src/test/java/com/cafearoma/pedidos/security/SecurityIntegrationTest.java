@@ -118,7 +118,19 @@ class SecurityIntegrationTest {
         orderService.registerPayment(id);
         mvc.perform(patch("/api/orders/" + id + "/take").with(csrf())).andExpect(status().isForbidden());
         mvc.perform(patch("/api/orders/" + id + "/ready").with(csrf())).andExpect(status().isForbidden());
+        mvc.perform(patch("/api/orders/" + id + "/undo-ready").with(csrf())).andExpect(status().isForbidden());
         mvc.perform(get("/api/orders/kitchen")).andExpect(status().isForbidden());
+    }
+
+    @Test
+    void cocinaMarcaListoYLoDeshace() throws Exception {
+        Long id = createOrder();
+        orderService.registerPayment(id);
+        orderService.take(id);
+        mvc.perform(patch("/api/orders/" + id + "/ready").with(httpBasic("cocina", "cocina-test")))
+                .andExpect(status().isOk());
+        mvc.perform(patch("/api/orders/" + id + "/undo-ready").with(httpBasic("cocina", "cocina-test")))
+                .andExpect(status().isOk());
     }
 
     @Test

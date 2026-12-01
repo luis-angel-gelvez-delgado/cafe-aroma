@@ -67,7 +67,8 @@ public class SecurityConfig {
 
                 // API de cocina
                 .antMatchers(HttpMethod.GET, "/api/orders/kitchen").hasRole(Roles.COCINA)
-                .antMatchers(HttpMethod.PATCH, "/api/orders/*/take", "/api/orders/*/ready").hasRole(Roles.COCINA)
+                .antMatchers(HttpMethod.PATCH, "/api/orders/*/take", "/api/orders/*/ready",
+                        "/api/orders/*/undo-ready").hasRole(Roles.COCINA)
 
                 // Consultas (menú, listado y detalle): cualquiera de los dos roles
                 .antMatchers(HttpMethod.GET, "/api/**").hasAnyRole(Roles.CAJA, Roles.COCINA)

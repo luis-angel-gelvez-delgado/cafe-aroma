@@ -97,6 +97,35 @@ class OrderServiceIntegrationTest {
     }
 
     @Test
+    void cocinaDeshaceListoSiAunNoSeEntrega() {
+        Long id = createSimpleOrder();
+        orderService.registerPayment(id);
+        orderService.take(id);
+        orderService.markReady(id);
+        assertEquals(OrderStatus.EN_PREPARACION, orderService.undoReady(id).getStatus());
+        assertEquals(OrderStatus.LISTO_PARA_RECOGER, orderService.markReady(id).getStatus());
+    }
+
+    @Test
+    void noSePuedeDeshacerListoDespuesDeEntregar() {
+        Long id = createSimpleOrder();
+        orderService.registerPayment(id);
+        orderService.take(id);
+        orderService.markReady(id);
+        orderService.deliver(id);
+        assertThrows(BusinessRuleException.class, () -> orderService.undoReady(id));
+        assertEquals(OrderStatus.ENTREGADO, orderService.getOrder(id).getStatus());
+    }
+
+    @Test
+    void noSePuedeDeshacerListoSiNoEstaListo() {
+        Long id = createSimpleOrder();
+        orderService.registerPayment(id);
+        orderService.take(id);
+        assertThrows(BusinessRuleException.class, () -> orderService.undoReady(id));
+    }
+
+    @Test
     void cocinaNoPuedeTomarUnPedidoSinPagar() {
         Long id = createSimpleOrder();
         assertThrows(BusinessRuleException.class, () -> orderService.take(id));

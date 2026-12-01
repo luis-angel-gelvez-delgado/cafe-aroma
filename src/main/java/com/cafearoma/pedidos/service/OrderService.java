@@ -225,6 +225,17 @@ public class OrderService {
         return OrderResponse.from(order);
     }
 
+    /** Cocina: deshace "Listo" (Listo para recoger → En preparación) si caja aún no lo entregó. */
+    public OrderResponse undoReady(Long id) {
+        CustomerOrder order = findOrderEntity(id);
+        if (!order.canUndoReady()) {
+            throw new BusinessRuleException("El pedido " + number(order) + " ya no se puede devolver a preparación: "
+                    + "está en «" + order.getStatus().getLabel() + "».");
+        }
+        order.setStatus(OrderStatus.EN_PREPARACION);
+        return OrderResponse.from(order);
+    }
+
     /** Caja: Listo para recoger → Entregado. Siempre debe estar pagado. */
     public OrderResponse deliver(Long id) {
         CustomerOrder order = findOrderEntity(id);
