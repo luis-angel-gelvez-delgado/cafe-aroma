@@ -48,7 +48,8 @@
             li.classList.toggle('current', li.dataset.step === screen);
         });
         backButton.hidden = screen === 'categories';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        // El scroll está en <main> (la barra superior queda fija), no en la ventana
+        document.querySelector('main').scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     backButton.addEventListener('click', () => {
