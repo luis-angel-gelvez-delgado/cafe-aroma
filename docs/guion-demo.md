@@ -19,7 +19,7 @@
 6. **Cocina:** Tomar → En preparación; Listo → Listo para recoger. Caja lo ve cambiar sola. Por API, intentar cancelar ese pedido → **409** con mensaje.
    `curl.exe -i -u caja:CLAVE_CAJA -X PATCH http://localhost:8080/api/orders/1/cancel`
    Y si cocina intenta cobrar por API → **403** (su rol no tiene permiso).
-7. **Caja entrega:** el pedido pasa a Entregado y aparece en **Historial** (menú ☰).
+7. **Caja entrega:** el pedido pasa a Entregado y aparece en **Historial** (menú ☰). Con **Ver detalle** se revisa lo que se vendió.
 
 ## 3. SQL (1–2 min)
 - Mostrar el diagrama ER de `design.md` y por qué `order_item.price` congela el precio cobrado.

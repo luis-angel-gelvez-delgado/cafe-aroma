@@ -86,7 +86,7 @@ Las transiciones por estado están en `OrderStatus.canTransitionTo`. Las condici
 | `/pedido` | Tomar pedido | CAJA | Kiosko paso a paso (categoría → producto → opciones) con carrito; registra el pedido y muestra el resumen con el total del servidor para cobrarlo ahí mismo o después. |
 | `/caja` | Pedidos (caja) | CAJA | Pedidos activos por estado: cobrar, cancelar y entregar. Se actualiza sola. |
 | `/cocina` | Cocina | COCINA | Por preparar (Recibidos y pagados) y En preparación: Tomar y Listo. Se actualiza sola. |
-| `/historial` | Historial | CAJA, COCINA | Pedidos entregados y cancelados (solo lectura). |
+| `/historial` | Historial | CAJA, COCINA | Pedidos entregados y cancelados (solo lectura). **Ver detalle** abre una ventana con los productos, tamaños, adiciones, cantidades, precios y total (`GET /api/orders/{id}`). |
 
 ## Seguridad (Spring Security 5.7)
 - Configuración en `security/SecurityConfig`. Login con página propia (`/login`). Al entrar, caja cae en `/pedido` y cocina en `/cocina`. Cerrar sesión es `POST /logout`.

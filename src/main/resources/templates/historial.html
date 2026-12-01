@@ -11,7 +11,7 @@
         <p class="empty" th:if="${closedOrders.isEmpty()}">Todavía no hay pedidos cerrados.</p>
         <table th:unless="${closedOrders.isEmpty()}">
             <thead>
-            <tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th>Pago</th><th>Total</th></tr>
+            <tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th>Pago</th><th>Total</th><th></th></tr>
             </thead>
             <tbody>
             <tr th:each="o : ${closedOrders}">
@@ -21,10 +21,14 @@
                           th:text="${o.statusLabel}">Entregado</span></td>
                 <td th:text="${o.paymentStatusLabel}">Pagado</td>
                 <td>$<span th:text="${#numbers.formatInteger(o.total, 1, 'POINT')}">0</span></td>
+                <td><button type="button" class="btn secondary small detail-btn" th:data-id="${o.id}">Ver detalle</button></td>
             </tr>
             </tbody>
         </table>
     </section>
 </main>
+
+<div th:replace="~{fragments/layout :: modal}"></div>
+<script th:src="@{/js/history.js}"></script>
 </body>
 </html>
