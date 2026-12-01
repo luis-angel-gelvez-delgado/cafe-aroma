@@ -9,7 +9,10 @@
     <section class="panel">
         <div class="board-head">
             <h2>Pedidos de cocina</h2>
-            <span class="muted" id="last-update"></span>
+            <div class="board-status">
+                <span class="muted" id="last-update"></span>
+                <button type="button" class="btn secondary small" id="refresh-now">↻ Actualizar</button>
+            </div>
         </div>
         <p class="hint">Solo aparecen los pedidos ya pagados. Toma uno para empezar a prepararlo y márcalo listo al terminar.</p>
         <p id="board-message" class="alert" hidden></p>

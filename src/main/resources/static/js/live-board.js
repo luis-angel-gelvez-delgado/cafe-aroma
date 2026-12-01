@@ -137,8 +137,32 @@
         }
     }
 
-    async function runAction(order, endpoint, body, question, button) {
-        if (question && !window.confirm(question + ' ' + order.orderNumber + ' · ' + order.customerName)) return;
+    // Confirmación con ventana propia (no window.confirm): el botón enfocado por defecto es "Volver",
+    // así un Enter accidental no cancela el pedido.
+    function confirmAction(order, question, onConfirm) {
+        const { el: make, openModal, closeModal } = window.CafeAroma;
+        const content = make('div');
+        content.append(make('p', null, order.orderNumber + ' · ' + order.customerName + ' · Total ' + money(order.total)));
+        content.append(make('p', 'alert error', 'Esta acción no se puede deshacer.'));
+        openModal({
+            title: question.replace('este pedido', 'el pedido ' + order.orderNumber),
+            content: content,
+            actions: [
+                { label: 'No, volver', style: 'secondary', onClick: () => closeModal() },
+                { label: 'Sí, cancelar pedido', style: 'danger', onClick: () => { closeModal(); onConfirm(); } }
+            ]
+        });
+    }
+
+    function runAction(order, endpoint, body, question, button) {
+        if (question) {
+            confirmAction(order, question, () => doAction(order, endpoint, body, button));
+            return;
+        }
+        doAction(order, endpoint, body, button);
+    }
+
+    async function doAction(order, endpoint, body, button) {
         busy = true;
         button.disabled = true;
         try {
@@ -209,6 +233,17 @@
         toast.append(button);
         document.body.append(toast);
         undoTimer = setTimeout(hideUndo, UNDO_MS);
+    }
+
+    // Botón "↻ Actualizar": fuerza la consulta sin esperar el refresco automático.
+    const refreshButton = document.getElementById('refresh-now');
+    if (refreshButton) {
+        refreshButton.addEventListener('click', async () => {
+            refreshButton.disabled = true;
+            lastUpdate.textContent = 'Actualizando…';
+            await refresh();
+            refreshButton.disabled = false;
+        });
     }
 
     refresh();

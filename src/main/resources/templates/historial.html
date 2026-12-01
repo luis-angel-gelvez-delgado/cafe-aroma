@@ -9,12 +9,26 @@
     <section class="panel" aria-labelledby="closed-title">
         <h2 id="closed-title">Entregados y cancelados</h2>
         <p class="empty" th:if="${closedOrders.isEmpty()}">Todavía no hay pedidos cerrados.</p>
+        <div class="history-tools" th:unless="${closedOrders.isEmpty()}">
+            <div class="filter-chips" role="group" aria-label="Filtrar por estado">
+                <button type="button" class="chip active" data-filter="ALL" aria-pressed="true">Todos</button>
+                <button type="button" class="chip" data-filter="ENTREGADO" aria-pressed="false">Entregados</button>
+                <button type="button" class="chip" data-filter="CANCELADO" aria-pressed="false">Cancelados</button>
+            </div>
+            <label class="history-search">
+                <span class="sr-only">Buscar por cliente o número de pedido</span>
+                <input type="search" id="history-search" placeholder="Buscar cliente o #pedido" autocomplete="off">
+            </label>
+            <span class="muted" id="history-count" aria-live="polite"></span>
+        </div>
+        <p class="empty" id="history-empty" hidden>Ningún pedido coincide con el filtro.</p>
         <table th:unless="${closedOrders.isEmpty()}">
             <thead>
             <tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th>Pago</th><th>Total</th><th></th></tr>
             </thead>
             <tbody>
-            <tr th:each="o : ${closedOrders}">
+            <tr th:each="o : ${closedOrders}" th:data-status="${o.status.name()}"
+                th:data-search="${(o.orderNumber + ' ' + o.customerName).toLowerCase()}">
                 <td th:text="${o.orderNumber}">#0001</td>
                 <td th:text="${o.customerName}">Ana</td>
                 <td><span class="badge" th:classappend="${'status-' + o.status.name().toLowerCase()}"

@@ -383,3 +383,25 @@ body > main {
     max-width: calc(100vw - 32px);
 }
 .undo-toast .undo-btn { background: var(--caramel); color: #fff; min-height: 44px; font-weight: 700; }
+
+/* Botón "Actualizar" junto a la hora de la última actualización */
+.board-status { display: flex; align-items: center; gap: 10px; }
+
+/* Historial: filtros y búsqueda */
+.history-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 4px 0 12px; }
+.filter-chips { display: flex; gap: 6px; }
+.chip {
+    border: 1px solid var(--line);
+    background: var(--cream);
+    color: var(--coffee);
+    border-radius: 999px;
+    padding: 8px 16px;
+    min-height: 40px;
+    font: inherit;
+    cursor: pointer;
+}
+.chip.active { background: var(--coffee); color: var(--cream); border-color: var(--coffee); font-weight: 600; }
+.history-search input { padding: 9px 12px; min-width: 240px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+#history-count { margin-left: auto; }
+tr[hidden] { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
