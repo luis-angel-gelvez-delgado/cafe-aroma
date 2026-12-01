@@ -132,6 +132,14 @@ body {
     background: #fff;
 }
 .order-card header { display: flex; gap: 8px; align-items: baseline; }
+.order-card { border-left-width: 6px; }
+.order-card.wait-ok { border-left-color: var(--ok); }
+.order-card.wait-warn { border-left-color: #d9a21b; }
+.order-card.wait-late { border-left-color: var(--danger); background: #fff6f4; }
+.wait-chip { margin-left: auto; white-space: nowrap; font-size: .85rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.wait-ok .wait-chip { background: #e3f1e8; color: var(--ok); }
+.wait-warn .wait-chip { background: #fbefcf; color: #7a5a00; }
+.wait-late .wait-chip { background: var(--danger); color: #fff; }
 .customer { font-weight: 600; }
 .order-card ul { margin: 6px 0; padding-left: 18px; font-size: .9rem; }
 .total { margin: 4px 0 8px; font-weight: 600; display: flex; gap: 8px; align-items: center; }

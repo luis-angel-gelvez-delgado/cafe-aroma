@@ -30,6 +30,18 @@
         return token && header ? { [header.content]: token.content } : {};
     }
 
+    // Tiempo de espera (lo calcula el servidor): verde < 5 min, amarillo 5–9, rojo 10 o más.
+    const WAIT_WARN_MIN = 5;
+    const WAIT_LATE_MIN = 10;
+
+    function waitInfo(minutes) {
+        const m = Number(minutes) || 0;
+        const text = m < 1 ? 'Recién' : (m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min');
+        if (m >= WAIT_LATE_MIN) return { level: 'late', text: text, title: 'Demorado: lleva ' + m + ' min' };
+        if (m >= WAIT_WARN_MIN) return { level: 'warn', text: text, title: 'Atento: lleva ' + m + ' min' };
+        return { level: 'ok', text: text, title: 'A tiempo: lleva ' + m + ' min' };
+    }
+
     const money = value => '$' + Number(value).toLocaleString('es-CO', { maximumFractionDigits: 0 });
 
     // La API devuelve una unidad por ítem: aquí se agrupan las iguales → "3 × Latte · Grande (...)".
@@ -58,9 +70,13 @@
     }
 
     function renderCard(order) {
-        const card = el('article', 'order-card');
+        const wait = waitInfo(order.minutesWaiting);
+        const card = el('article', 'order-card wait-' + wait.level);
         const header = el('header');
-        header.append(el('strong', 'order-number', order.orderNumber), el('span', 'customer', order.customerName));
+        const waitChip = el('span', 'wait-chip', '⏱ ' + wait.text);
+        waitChip.title = wait.title;
+        waitChip.setAttribute('aria-label', wait.title);
+        header.append(el('strong', 'order-number', order.orderNumber), el('span', 'customer', order.customerName), waitChip);
         card.append(header);
 
         const list = el('ul', 'items');

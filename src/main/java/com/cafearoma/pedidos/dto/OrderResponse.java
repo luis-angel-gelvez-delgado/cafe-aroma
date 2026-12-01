@@ -5,6 +5,7 @@ import com.cafearoma.pedidos.model.OrderStatus;
 import com.cafearoma.pedidos.model.PaymentStatus;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
@@ -123,6 +124,21 @@ public final class OrderResponse {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    /**
+     * Minutos que lleva el pedido desde que se registró, calculados con el reloj del servidor
+     * (no con el del PC de cocina, que puede estar desfasado). Sale en el JSON como "minutesWaiting".
+     */
+    public long getMinutesWaiting() {
+        return minutesBetween(createdAt, LocalDateTime.now());
+    }
+
+    static long minutesBetween(LocalDateTime from, LocalDateTime to) {
+        if (from == null || to == null || to.isBefore(from)) {
+            return 0;
+        }
+        return Duration.between(from, to).toMinutes();
     }
 
     public List<OrderItemResponse> getItems() {
