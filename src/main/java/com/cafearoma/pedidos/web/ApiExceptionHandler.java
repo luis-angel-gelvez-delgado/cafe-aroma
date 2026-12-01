@@ -7,6 +7,8 @@ import com.cafearoma.pedidos.service.NotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -28,6 +30,17 @@ public class ApiExceptionHandler {
     @ExceptionHandler(BusinessRuleException.class)
     public ResponseEntity<ErrorResponse> handleBusinessRule(BusinessRuleException e) {
         return build(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+    /**
+     * Datos de entrada que no cumplen las anotaciones de los DTOs (@NotBlank, @NotEmpty...).
+     * Se devuelve el primer error, con el mismo formato que el resto de la API.
+     */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException e) {
+        FieldError error = e.getBindingResult().getFieldError();
+        String message = error != null ? error.getDefaultMessage() : "Solicitud inválida.";
+        return build(HttpStatus.BAD_REQUEST, message);
     }
 
     /** JSON mal formado o un valor que no existe (ej. size "ENORME" o status "PERDIDO"). */

@@ -1,12 +1,21 @@
 package com.cafearoma.pedidos.dto;
 
+import javax.validation.Valid;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.Size;
 import java.util.List;
 import java.util.Objects;
 
 /** Datos para crear un pedido. El precio NO se recibe: lo calcula el backend. */
 public class CreateOrderRequest {
 
+    @NotBlank(message = "El nombre del cliente es obligatorio: se usa para llamar el pedido.")
+    @Size(max = 60, message = "El nombre del cliente admite máximo 60 caracteres.")
     private String customerName;
+
+    @NotEmpty(message = "El pedido debe tener al menos un producto.")
+    @Valid
     private List<OrderItemRequest> items;
 
     /** Constructor vacío: Jackson lo usa para leer el JSON. */

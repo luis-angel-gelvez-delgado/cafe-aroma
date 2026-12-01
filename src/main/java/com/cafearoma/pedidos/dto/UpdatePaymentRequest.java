@@ -2,8 +2,11 @@ package com.cafearoma.pedidos.dto;
 
 import com.cafearoma.pedidos.model.PaymentStatus;
 
+import javax.validation.constraints.NotNull;
+
 public class UpdatePaymentRequest {
 
+    @NotNull(message = "Debes indicar el estado del pago: PAGADO.")
     private PaymentStatus paymentStatus;
 
     /** Constructor vacío: Jackson lo usa para leer el JSON. */

@@ -3,12 +3,14 @@ package com.cafearoma.pedidos.dto;
 import com.cafearoma.pedidos.model.Modifier;
 import com.cafearoma.pedidos.model.Size;
 
+import javax.validation.constraints.NotNull;
 import java.util.List;
 import java.util.Objects;
 
 /** Un ítem del pedido: producto, tamaño (null en panadería) y 0..n modificadores. */
 public class OrderItemRequest {
 
+    @NotNull(message = "Cada ítem debe indicar un producto del menú.")
     private Long productId;
     private Size size;
     private List<Modifier> modifiers;

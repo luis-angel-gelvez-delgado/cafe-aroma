@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.validation.Valid;
 import java.net.URI;
 import java.util.List;
 
@@ -31,7 +32,7 @@ public class OrderApiController {
 
     /** POST /api/orders → 201 Created con el pedido y su total calculado. */
     @PostMapping
-    public ResponseEntity<OrderResponse> create(@RequestBody CreateOrderRequest request) {
+    public ResponseEntity<OrderResponse> create(@Valid @RequestBody CreateOrderRequest request) {
         OrderResponse created = orderService.createOrder(request);
         return ResponseEntity.created(URI.create("/api/orders/" + created.getId())).body(created);
     }
@@ -57,7 +58,7 @@ public class OrderApiController {
 
     /** PATCH /api/orders/{id}/payment {"paymentStatus":"PAGADO"} → registra el pago (no se puede revertir). */
     @PatchMapping("/{id}/payment")
-    public OrderResponse updatePayment(@PathVariable("id") Long id, @RequestBody UpdatePaymentRequest request) {
+    public OrderResponse updatePayment(@PathVariable("id") Long id, @Valid @RequestBody UpdatePaymentRequest request) {
         return orderService.updatePayment(id, request.getPaymentStatus());
     }
 

@@ -28,6 +28,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+        <!-- Validación de los datos de entrada con anotaciones (@NotBlank, @NotEmpty...) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
         <!-- Páginas HTML del mostrador -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
