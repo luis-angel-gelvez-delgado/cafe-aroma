@@ -1,0 +1,28 @@
+schema: spec-driven
+
+context: |
+  Write all artifacts in Spanish.
+  Café Aroma: módulo de pedidos de mostrador. Solo hay pantallas de caja y cocina;
+  no hay pantalla de cliente (al cliente se le llama en persona cuando el pedido está listo).
+  Esta es la v3: Java 8 y Spring Boot 2.7.18. No usar sintaxis ni APIs posteriores a Java 8
+  (nada de var, record, text blocks, switch expressions, List.of/Map.of, Optional.isEmpty).
+  Usar javax.* (no jakarta.*). Spring Security 5.7 con SecurityFilterChain.
+  Vistas con Thymeleaf (no hay frontend SPA). Persistencia con Spring Data JPA y MySQL.
+  Roles: CAJA y COCINA; cocina ve el historial solo de lectura; cada rol cae en su página tras el login.
+  Usuarios en memoria con BCrypt y contraseñas desde .env; nunca escribir credenciales en el código.
+  El proyecto corre con Docker Compose.
+  El proyecto va a adoptar arquitectura hexagonal: el código nuevo de dominio debe seguir puertos y adaptadores.
+
+rules:
+  proposal:
+    - Indicar siempre qué queda fuera del alcance
+    - Si el cambio toca el dominio, explicar cómo encaja en la arquitectura hexagonal
+  tasks:
+    - Cada tarea de lógica de negocio incluye su prueba con JUnit
+    - La última tarea es un commit con mensaje en formato convencional (feat:, fix:, docs:, refactor:)
+
+operations:
+  apply:
+    guidance:
+      - Ejecutar las pruebas del proyecto antes de marcar una tarea como completa
+      - No modificar .env ni docker-compose.yml salvo que una tarea lo pida
